@@ -1,9 +1,3 @@
----
-license: mit
-tags:
-- Ocean
-- Computer Vision
----
 # Urchin Population across Seasons at Campbell River
 Catherine Tang 
 
@@ -34,6 +28,7 @@ Images vary in lighting, clarity, and background complexity (sediment, rocks, et
 
 To deal with low-quality data, we only used images where sea urchins were clearly visible. Images where the view was blocked or unclear were not included. 
 For example, the image below is considered as low-quality data and has been ignored: 
+
 ![Ignored data](example_data/blocked.png)
 
 # Model Selection
@@ -71,25 +66,30 @@ Model performance is assessed using metrics appropriate for instance segmentatio
 Recall–Confidence Curve, Confusion Matrix (Normalized). 
 
 ![F1–Confidence Curve](BoxF1_curve.png)
+
 The F1 score increases rapidly at low confidence thresholds and peaks around a confidence value of approximately ~0.35, 
 indicating a balance between precision and recall. After that, F1 decreases while higher confidence thresholds reduce recall, 
 showing that filtering too strictly has harmed the overall performance of this model.
 
 ![Precision–Recall Curve](BoxPR_curve.png)
+
 The precision–recall curve maintains high precision across a wide range of recall values, 
 with an mAP @ 0.5 of approximately 0.91, indicating that the overall detection performance was strong. 
 The sharp drop at very high recall suggests the model tended to include more false positives when trying to detect more instances.
 
 ![Precision–Confidence Curve](BoxP_curve.png)
+
 Precision steadily increases as the confidence threshold rises, approaching near-perfect values at high confidence levels. 
 This showed that higher-confidence predictions are highly reliable, although they might be missing some true detections.
 
 ![Recall–Confidence Curve](BoxR_curve.png)
+
 Recall value reached the highest level at low confidence thresholds and decreases as it increases, 
 showing that stricter confidence filtering caused the model to miss more true detections. 
 This showed that there is a tradeoff between capturing all instances and maintaining prediction certainty.
 
 ![Confusion Matrix (Normalized)](confusion_matrix_normalized.png)
+
 From the normalized confusion matrix, we can see that the model correctly identifies approximately 86% of true urchins, 
 indicating strong detection performance for the target class. 
 However, about 14% of the urchins were misclassified as background, showing that it might be hard to detect urchins accurately at conditions such as blur or low contrast.
@@ -97,8 +97,11 @@ However, about 14% of the urchins were misclassified as background, showing that
 **Visual Assessment**
 
 Below are the two images as examples showing the model performance during December and August: 
+
 ![december](example_data/12:1.12.png)
+
 ![august](example_data/summer_behavior.png)
+
 By visualling analyzing the accuracy of the labels, it can be easily seen that during Summer, the plants underwater were mislabelled as urchins. 
 Although plants and urchins appear visually distinct to humans, the model may be relying more on local textures, shapes, or lighting patterns rather than overall color.
 These errors highlighted a limitation in the model’s ability to distinguish between objects in more complex environments.
@@ -110,6 +113,7 @@ Since I trained six versions of the model, I was able to observe some subtle dif
 Here is an image showing the change of performance: 
 
 ![Model Comparison](example_data/model_comparison.png)
+
 Due to the small-sized dataset in the first version, the model was first trained to have a relatively inaccurate performance compared to later versions. 
 While the model performance kept being improved when more imagery data was involved in the training, I noticed that version 4-6 appeared to be relatively worse
 than the 3rd version. 
@@ -128,11 +132,16 @@ To answer the research question, this model provided reliable urchin population 
 making it possible to generate counts from complex underwater images. The curves in the model assessment section also suggested a somewhat accurate performance of the model. 
 
 Using labels produced by this model and some further data processing, the following data visualizations can be made: 
+
 ![dec_data_analysis](final_analysis/dec_urchin_dayvsnight.png)
+
 ![aug_data_analysis](final_analysis/aug_urchin_daysvsnight.png)
+
 From these two plots, we were able to see the population distribution of urchins during noons and nights in December and August. 
 And I made two other graphs showing the average urchin population comparison between August and December and average urchin population by month and time: 
+
 ![total_pop_comparison](final_analysis/decvsaug_total_pop.png)
+
 ![total_pop_comparison_time](final_analysis/decvsaug_time.png)
 
 From these two plots, we can see that: 
